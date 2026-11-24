@@ -1,0 +1,5 @@
+model,roc_auc,pr_auc,brier,threshold_bestF1,precision_bestF1,recall_bestF1,f1_bestF1,threshold_recall70,precision_recall70,recall_recall70,f1_recall70
+Logistic Regression,0.8227,0.4073,0.0989,0.2118,0.3697,0.6125,0.4611,0.1707,0.3372,0.7,0.4551
+Decision Tree,0.8171,0.4074,0.0988,0.2384,0.3762,0.5841,0.4577,0.1792,0.3306,0.701,0.4493
+Random Forest,0.8254,0.428,0.0972,0.2403,0.3835,0.5996,0.4678,0.1907,0.3401,0.7,0.4578
+XGBoost,0.8315,0.437,0.0963,0.2374,0.3873,0.6087,0.4734,0.1888,0.349,0.7,0.4657

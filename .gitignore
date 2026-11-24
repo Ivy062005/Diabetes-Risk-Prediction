@@ -1,1 +1,3 @@
 models/*.joblib
+data/processed/
+reports/oof_probabilities.csv
