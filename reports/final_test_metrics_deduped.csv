@@ -1,0 +1,4 @@
+setting,roc_auc,pr_auc,brier,ece,threshold,precision,recall,f1,tn,fp,fn,tp
+threshold_free,0.8278,0.4249,0.0972,0.0041,,,,,,,,
+best_f1,,,,,0.2353,0.383,0.6086,0.4702,36738.0,6929.0,2767.0,4302.0
+recall70,,,,,0.1891,0.348,0.6966,0.4642,34443.0,9224.0,2145.0,4924.0

@@ -1,0 +1,5 @@
+model,roc_auc_mean,roc_auc_std,pr_auc_mean,pr_auc_std
+Logistic Regression,0.8228,0.0016,0.4075,0.0049
+Decision Tree,0.8171,0.0024,0.4052,0.0063
+Random Forest,0.8255,0.0028,0.4284,0.0065
+XGBoost,0.8315,0.0022,0.4374,0.0075
