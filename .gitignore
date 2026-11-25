@@ -1,3 +1,6 @@
 models/*.joblib
 data/processed/
 reports/oof_probabilities.csv
+!models/final_calibrated.joblib
+!models/feature_names.joblib
+__pycache__/
