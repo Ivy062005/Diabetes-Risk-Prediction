@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import shap
+import json
 from scipy.stats import spearmanr
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -43,7 +44,8 @@ plt.close()
 
 # 2. Local waterfall plots for three real examples
 probs = calibrated.predict_proba(Xs)[:, 1]
-thr = 0.1891  # recall-0.70 threshold from thresholds.json
+with open(MODEL_DIR / "thresholds.json") as f:
+    thr = json.load(f)["recall70"]
 picks = {
     "high_risk": int(np.argmax(probs)),
     "low_risk": int(np.argmin(probs)),

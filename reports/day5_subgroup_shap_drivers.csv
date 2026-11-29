@@ -1,16 +1,16 @@
 attribute,group,n,top5,spearman_vs_overall
-Sex,Male,22205,"GenHlth, Age, HighBP, BMI, HighChol",0.993
-Sex,Female,28531,"GenHlth, BMI, HighBP, Age, HighChol",0.997
-Age,40-54,12306,"GenHlth, HighBP, BMI, Age, HighChol",0.989
-Age,65-74,11259,"GenHlth, HighBP, BMI, Age, HighChol",0.983
-Age,75+,6660,"GenHlth, BMI, HighBP, Age, HighChol",0.973
-Age,55-64,12762,"GenHlth, HighBP, BMI, HighChol, Income",0.995
-Age,18-39,7749,"Age, GenHlth, HighBP, BMI, HighChol",0.971
-Income,>=75k,18133,"GenHlth, HighBP, Age, BMI, HighChol",0.989
-Income,20-35k,9164,"GenHlth, HighBP, BMI, Age, HighChol",0.998
-Income,35-75k,16011,"GenHlth, HighBP, Age, BMI, HighChol",0.982
-Income,<20k,7428,"GenHlth, HighBP, BMI, Age, HighChol",0.982
-Education,Some college,14048,"GenHlth, HighBP, Age, BMI, HighChol",0.994
-Education,Below high school,2717,"GenHlth, HighBP, BMI, Age, HighChol",0.953
-Education,High school grad,12508,"GenHlth, HighBP, BMI, Age, HighChol",0.981
-Education,College grad,21463,"GenHlth, HighBP, Age, BMI, HighChol",0.988
+Sex,Male,20364,"GenHlth, Age, HighBP, BMI, HighChol",0.994
+Sex,Female,25531,"GenHlth, HighBP, BMI, Age, HighChol",0.994
+Age,65-74,10298,"GenHlth, HighBP, BMI, Age, HighChol",0.978
+Age,18-39,7012,"Age, GenHlth, HighBP, BMI, HighChol",0.973
+Age,75+,6506,"GenHlth, BMI, HighBP, Age, HighChol",0.971
+Age,40-54,10739,"GenHlth, HighBP, BMI, Age, HighChol",0.982
+Age,55-64,11340,"GenHlth, HighBP, BMI, HighChol, Age",0.99
+Income,>=75k,14170,"GenHlth, HighBP, Age, BMI, HighChol",0.994
+Income,20-35k,9038,"GenHlth, HighBP, BMI, Age, HighChol",0.975
+Income,35-75k,15114,"GenHlth, HighBP, Age, BMI, HighChol",0.99
+Income,<20k,7573,"GenHlth, HighBP, BMI, Age, HighChol",0.969
+Education,Some college,13333,"GenHlth, HighBP, Age, BMI, HighChol",0.994
+Education,College grad,17656,"GenHlth, HighBP, Age, BMI, HighChol",0.994
+Education,High school grad,12172,"GenHlth, HighBP, BMI, Age, HighChol",0.984
+Education,Below high school,2734,"GenHlth, HighBP, BMI, Age, HighChol",0.936

@@ -14,9 +14,13 @@ LABEL_COLUMNS = ["Diabetes_binary", "Diabetes_012"]
 RANDOM_STATE = 42
 
 
+ID_COLUMNS = ["ID"]
+
+
 def load_clean_data(drop_duplicates=True):
-    """Load the CDC file. Returns the dataframe and the number of rows dropped."""
+    """Load the CDC file, drop identifier columns, then remove duplicate rows."""
     df = pd.read_csv(DATA_PATH)
+    df = df.drop(columns=[c for c in ID_COLUMNS if c in df.columns])
     n_before = len(df)
     if drop_duplicates:
         df = df.drop_duplicates().reset_index(drop=True)
