@@ -1,195 +1,92 @@
-# 🩺 Explainable Machine Learning for Diabetes Risk Prediction
+# Diabetes Risk Estimator: Explainable Diabetes Risk Screening
 
-An AI/ML-based healthcare research project focused on predicting diabetes risk using machine learning techniques and understanding model predictions through Explainable Artificial Intelligence (XAI).
+An explainable machine learning tool that estimates how likely a person is to report diabetes or
+prediabetes from 21 survey answers. It is built on the CDC BRFSS 2015 health survey and goes beyond a
+single accuracy score: the probabilities are calibrated, the explanations are tested for stability and
+the model is checked across age, sex, income and education groups.
 
-**Project Status:** 🚧 Under Development
+**This is a research prototype and not a medical device. It does not diagnose diabetes.**
 
-## 📌 Project Overview
+![Assessment](docs/screenshots/assessment.png)
+![Risk report](docs/screenshots/report.png)
 
-Diabetes is a major health concern worldwide, and early identification of individuals at risk can support timely medical consultation and preventive healthcare.
+## What it does
 
-This project aims to develop a machine learning-based diabetes risk prediction system that analyzes relevant health-related features to predict diabetes risk.
+- Guided four-step health assessment. Where a person is unsure about a health condition they can answer
+  Not sure. The app then shows a range of possible estimates instead of guessing.
+- Calibrated probability with a plain-language list of the top factors and a SHAP waterfall.
+- Downloadable PDF report. Optional account to save assessments, compare two of them and delete them.
+- Research portal with model comparison, calibration, a threshold explorer and a fairness analysis.
 
-Along with prediction, the project focuses on model interpretability using Explainable AI techniques, particularly SHAP (SHapley Additive exPlanations), to understand how individual features influence model predictions.
+## Results
 
-The objective is to build a reliable, interpretable, and data-driven prediction framework.
+Held-out test set of 45,895 respondents. The test set was used once.
 
-## 🎯 Objectives
-
-- Analyze and preprocess a diabetes-related dataset.
-- Perform Exploratory Data Analysis (EDA) to identify important patterns.
-- Develop and evaluate multiple machine learning models.
-- Compare model performance using appropriate evaluation metrics.
-- Select a suitable model based on experimental results.
-- Apply SHAP to interpret model predictions.
-- Understand the contribution of individual features to diabetes risk predictions.
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
+| Measure | Value |
 |---|---|
-| Python | Programming language |
-| Pandas | Data manipulation |
-| NumPy | Numerical computation |
-| Matplotlib / Seaborn | Data visualization |
-| Scikit-learn | Machine learning and evaluation |
-| SHAP | Model explainability |
-| Jupyter Notebook | Data analysis and experimentation |
-| VS Code | Development environment |
-| Git & GitHub | Version control |
+| ROC-AUC | 0.8198 |
+| PR-AUC | 0.4420 |
+| Brier score | 0.1047 |
+| Calibration error (ECE) | 0.0055 |
+| Recall at the screening threshold (0.1945) | 0.737 |
+| Precision at the screening threshold | 0.340 |
 
-## 📂 Project Structure
+Other findings:
 
-```text
-Diabetes-Risk-Prediction/
-│
-├── data/
-│   └── Dataset files
-│
-├── notebooks/
-│   └── Data analysis and experiments
-│
-├── src/
-│   └── Source code
-│
-├── models/
-│   └── Trained model files (stored locally)
-│
-├── reports/
-│   ├── Data quality report
-│   ├── Model comparison results
-│   ├── Confusion matrices
-│   └── Evaluation metrics
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
+- XGBoost was selected by a rule fixed before looking at results. Logistic regression came within 0.010 ROC-AUC.
+- SHAP explanations were stable over ten retrained models (mean rank correlation 0.9866, top-five overlap 1.00).
+- The same five features lead in every demographic group. Error rates still differ: recall at one global
+  threshold ranges from 0.28 for ages 18-39 to 0.87 for adults without a high school education.
+
+## How it was built
+
+1. Remove exact duplicates, split 80/20 with stratification and save the split.
+2. Compare logistic regression, decision tree, random forest and XGBoost with 5-fold cross-validation.
+3. Calibrate the chosen model and set two decision thresholds on training data only.
+4. Evaluate once on the test set.
+5. Explain with SHAP, test stability and analyse subgroups.
+6. Package the model in a Streamlit application.
+
+## Tech stack
+
+Python 3.13, scikit-learn, XGBoost, SHAP, pandas, matplotlib, Streamlit, SQLite and ReportLab.
+
+## Run it locally
+
 ```
-
-*Note: The actual directory structure may evolve during development. Large trained model files are excluded from the GitHub repository.*
-
-## ⚙️ Project Workflow
-
-1. **Dataset Collection:** Obtain a suitable diabetes-related dataset.
-2. **Data Inspection:** Examine dataset dimensions, feature types, missing values and target distribution.
-3. **Exploratory Data Analysis:** Generate statistical summaries and visualizations to understand the data.
-4. **Data Preprocessing:** Handle missing values, prepare features and perform stratified training and testing splits.
-5. **Model Development:** Build machine learning pipelines with appropriate preprocessing.
-6. **Model Evaluation:** Evaluate models using performance metrics and cross-validation.
-7. **Model Selection:** Select the most suitable model based on experimental results.
-8. **Explainable AI:** Apply SHAP to interpret model behaviour and feature contributions.
-
-## 🤖 Machine Learning Approach
-
-The project uses a structured machine learning workflow involving:
-
-- Data preprocessing and feature preparation.
-- Leakage-safe preprocessing pipelines.
-- Stratified train-test splitting.
-- Model comparison through cross-validation.
-- Performance evaluation using confusion matrices and classification metrics.
-
-The final model selection will be documented after completing the comparative evaluation.
-
-## 🔍 Explainable Artificial Intelligence (XAI)
-
-A key component of this project is making machine learning predictions more interpretable.
-
-SHAP will be used to:
-
-- Identify influential features.
-- Understand how features affect individual predictions.
-- Analyze overall feature importance.
-- Improve transparency in model behaviour.
-
-## 📊 Evaluation Metrics
-
-The models will be evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-- Cross-validation performance
-
-Final experimental results will be added after model selection.
-
-## 🚀 Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Ivy062005/Diabetes-Risk-Prediction.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd Diabetes-Risk-Prediction
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activate the environment (Windows)
-
-```bash
-.venv\Scripts\activate
-```
-
-### 5. Install dependencies
-
-```bash
 pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### 6. Run the project
+To reproduce the analysis, place the CDC dataset at `data/diabetes.csv` and run the scripts in
+`notebooks/` in numeric order. Run the tests with `python -m pytest -q`.
 
-Open the relevant Jupyter Notebook or Python scripts in VS Code and follow the project workflow.
+## Project structure
 
-**Note:** Dataset and trained model files may need to be obtained or generated separately because they are not necessarily included in the repository.
+```
+app.py            Streamlit entry point and navigation
+views/            Patient portal and research portal pages
+src/              Data, models, calibration, explanation, subgroup, auth and report code
+notebooks/        Numbered analysis scripts
+models/           Saved calibrated model and settings
+reports/          Result tables and figures
+tests/            Checks for the application logic
+```
 
-## 📌 Current Development Progress
+## Responsible use and limitations
 
-- [x] Python environment setup
-- [x] Dataset collection and inspection
-- [x] Exploratory Data Analysis
-- [x] Data preprocessing and stratified splitting
-- [x] Initial Logistic Regression pipeline
-- [x] Model comparison using cross-validation
-- [x] Candidate model training and evaluation
-- [ ] Final model selection
-- [ ] SHAP-based explainability
-- [ ] Final documentation and analysis
+- One country, one survey year and self-reported answers. The label means a respondent reported
+  prediabetes or diabetes.
+- The model finds associations. SHAP shows what the model uses and not what causes diabetes.
+- Self-rated general health is the strongest signal and partly reflects existing illness.
+- One threshold gives different recall and false alarm rates across groups.
+- The sign-in is a demonstration and has no password reset, email verification or rate limiting.
+  Please do not enter real health data.
 
-## 🔮 Future Scope
+## Data
 
-- Development of a user-friendly prediction interface.
-- Integration of explainability visualizations.
-- Further experimentation with machine learning algorithms.
-- Evaluation on additional datasets.
-- Deployment of the final prediction system.
+CDC Diabetes Health Indicators dataset (BRFSS 2015). The data is public and is not included in this repository.
 
-## ⚠️ Disclaimer
+## Author
 
-This project is developed for academic and research purposes only. Its predictions are not a substitute for professional medical diagnosis, consultation or treatment.
-
-## 👩‍💻 Project Information
-
-**Project Title:** Explainable Machine Learning for Diabetes Risk Prediction
-
-**Domain:** Artificial Intelligence and Machine Learning
-
-**Programming Language:** Python
-
-**Development Environment:** VS Code
-
-**Version Control:** Git and GitHub
-
----
-
-⭐ If you find this project interesting, feel free to explore the repository and follow its development.
+Your name, your degree and your college. Add links to your report and your profile here.

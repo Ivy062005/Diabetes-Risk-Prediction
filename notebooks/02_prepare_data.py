@@ -53,8 +53,6 @@ if not set(df[TARGET].unique()).issubset(valid_target_values):
 # 3. Separate features (X) and target (y)
 # --------------------------------------------------
 
-# Exclude alternative target/label columns if present.
-# Otherwise, they could reveal the answer to the model.
 possible_target_columns = [
     "Diabetes_binary",
     "Diabetes_012",

@@ -1,7 +1,13 @@
-models/*.joblib
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+old_pages/
+upgrade_tmp/
+data/diabetes.csv
 data/processed/
-reports/oof_probabilities.csv
+data/app_users.db
+models/*.joblib
 !models/final_calibrated.joblib
 !models/feature_names.joblib
-__pycache__/
-data/app_users.db
+reports/live/
